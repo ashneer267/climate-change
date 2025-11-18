@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Change</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins, sans-serif;scroll-behavior:smooth;}
+body{background:#0f172a;color:white;overflow-x:hidden;}
+
+/* Navbar */
+.navbar{
+ position:fixed;top:0;left:0;width:100%;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 50px;z-index:100;
+ background:rgba(15,23,42,0.65);backdrop-filter:blur(12px);
+ border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.logo{font-size:1.8rem;font-weight:700;color:#38bdf8;text-shadow:0 0 10px #38bdf8;}
+.navbar ul{display:flex;gap:28px;list-style:none;}
+.navbar ul a{
+ text-decoration:none;color:white;font-weight:500;
+ padding:8px 14px;border-radius:40px;transition:0.3s;
+}
+.navbar ul a:hover,.navbar ul a.active{
+ background:#38bdf8;color:black;box-shadow:0 0 16px #38bdf8;
+}
+
+/* Hero Section */
+.hero{
+ height:100vh;display:flex;align-items:center;justify-content:center;
+ background:url('Home_Img.png') center/cover fixed;
+ text-shadow:0 4px 20px black; padding:0 20px;text-align:center;
+}
+.hero h1{
+ font-size:3rem;font-weight:700;margin-bottom:10px;
+ animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+ from{text-shadow:0 0 10px #38bdf8;}
+ to{text-shadow:0 0 25px #38bdf8;}
+}
+.hero p{font-size:1.2rem;max-width:600px;opacity:0.9;}
+
+/* Generic Section */
+.section{
+ width:90%;max-width:1200px;margin:80px auto;padding:60px;
+ background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);
+ border-radius:18px;border:1px solid rgba(255,255,255,0.1);
+ opacity:0;transform:translateY(60px);transition:0.9s;
+}
+.section.visible{opacity:1;transform:translateY(0);}
+.section h2{
+ font-size:2rem;margin-bottom:12px;
+ border-left:5px solid #38bdf8;padding-left:12px;
+}
+
+/* Counters */
+.counter-box{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:30px;margin-top:25px;text-align:center;
+}
+.counter{font-size:2.2rem;color:#38bdf8;font-weight:700;}
+.counter-label{opacity:0.8;font-size:0.95rem;}
+
+/* Hover Expand Info Panels (replacing flip cards) */
+.info-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:30px;margin-top:40px;
+}
+.info-box{
+ padding:25px;border-radius:16px;cursor:pointer;
+ background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+ transition:0.35s;position:relative;overflow:hidden;
+}
+.info-box:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 22px #38bdf847;
+ background:rgba(56,189,248,0.12);
+}
+.info-box h3{margin-bottom:10px;font-size:1.2rem;color:#38bdf8;}
+.info-box p{font-size:0.95rem;opacity:0.88;line-height:1.6;}
+
+/* Progress Bars */
+.progress{
+ margin-top:12px;width:100%;height:12px;border-radius:40px;
+ background:rgba(255,255,255,0.15);overflow:hidden;
+}
+.progress-fill{
+ height:100%;background:#38bdf8;width:0%;transition:1.5s;
+}
+
+/* Footer */
+footer{
+ text-align:center;padding:30px;margin-top:60px;
+ opacity:0.7;font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+ <span class="logo">CLIMATE</span>
+ <ul>
+   <li><a href="#hero" class="active">Home</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#causes">Causes</a></li>
+   <li><a href="#solutions">Solutions</a></li>
+ </ul>
+</div>
+
+<!-- Hero -->
+<div class="hero" id="hero">
+ <div>
+   <h1>The Planet Needs Action.</h1>
+   <p>Climate change is reshaping ecosystems, weather, and life on Earth.  
+      Understanding it is the first step towards solving it.</p>
+ </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+ <h2>About Climate Change</h2>
+ <p>
+ Climate change refers to long-term changes in global temperatures and weather patterns.
+ Human activities — especially burning fossil fuels and deforestation — have intensified
+ the natural greenhouse effect, trapping more heat in our atmosphere.  
+ </p>
+
+ <div class="counter-box">
+   <div>
+     <div class="counter" data-target="420">0</div>
+     <div class="counter-label">ppm CO₂ in the atmosphere</div>
+   </div>
+   <div>
+     <div class="counter" data-target="1.5">0</div>
+     <div class="counter-label">°C warming limit (Paris Agreement)</div>
+   </div>
+   <div>
+     <div class="counter" data-target="8000000">0</div>
+     <div class="counter-label">species threatened globally</div>
+   </div>
+ </div>
+</div>
+
+<!-- CAUSES -->
+<div class="section" id="causes">
+ <h2>Main Causes of Climate Change</h2>
+
+ <div class="info-grid">
+
+   <div class="info-box">
+     <h3>Fossil Fuel Combustion</h3>
+     <p>
+       Fossil fuel combustion impacts climate change by releasing greenhouse gases, primarily carbon dioxide, into the atmosphere. These gases trap heat, leading to global warming and long-term changes in weather patterns, such as rising temperatures, more extreme weather events, and melting ice caps. 
+     </p>
+   </div>
+
+   <div class="info-box">
+     <h3>Deforestation</h3>
+     <p>
+       Deforestation impacts climate change by releasing stored carbon dioxide into the atmosphere when trees are cut or burned, and by removing forests' ability to absorb future carbon dioxide emissions through photosynthesis.
+     </p>
+   </div>
+
+   <div class="info-box">
+     <h3>Agriculture</h3>
+     <p>
+       Agriculture causes climate change primarily through greenhouse gas emissions from livestock, fertilizers, and land use changes like deforestation. Livestock, especially cattle, produce methane during digestion, while fertilizers and manure release nitrous oxide. Clearing forests for farming releases carbon dioxide too.
+     </p>
+   </div>
+
+   <div class="info-box">
+     <h3>Industrial Processes</h3>
+     <p>
+       Industrial processes cause climate change primarily by burning fossil fuels for energy, which releases greenhouse gases like carbon dioxide and methane into the atmosphere. These gases trap heat, leading to global warming, and certain industrial chemical processes also release potent greenhouse gases, such as hydrofluorocarbons.
+     </p>
+   </div>
+
+ </div>
+</div>
+
+
+<!-- SOLUTIONS -->
+<div class="section" id="solutions">
+ <h2>Solutions</h2>
+
+ <p>Here are the most effective strategies to combat climate change:</p>
+
+ <div class="info-grid">
+
+   <div class="info-box">
+     <h3>Renewable Energy</h3>
+     <p>Solar and wind energy reduce dependence on fossil fuels.</p>
+     <div class="progress"><div class="progress-fill" data-width="75"></div></div>
+   </div>
+
+   <div class="info-box">
+     <h3>Reforestation</h3>
+     <p>Restoring forests naturally removes carbon from the atmosphere.</p>
+     <div class="progress"><div class="progress-fill" data-width="60"></div></div>
+   </div>
+
+   <div class="info-box">
+     <h3>Public Transport</h3>
+     <p>Efficient mobility reduces emissions from millions of cars.</p>
+     <div class="progress"><div class="progress-fill" data-width="40"></div></div>
+   </div>
+
+   <div class="info-box">
+     <h3>Sustainable Diet</h3>
+     <p>A plant-rich diet helps lower methane emissions from livestock.</p>
+     <div class="progress"><div class="progress-fill" data-width="50"></div></div>
+   </div>
+
+ </div>
+</div>
+
+<footer>
+ Made with ❤️ | Climate Awareness Project
+</footer>
+
+<script>
+// Reveal animation
+const sections=document.querySelectorAll('.section');
+function reveal(){
+ sections.forEach(sec=>{
+   let top=sec.getBoundingClientRect().top;
+   if(top<window.innerHeight*0.85) sec.classList.add('visible');
+ });
+}
+window.addEventListener('scroll',reveal); reveal();
+
+// Animated counters
+let counted=false;
+function startCount(){
+ if(counted) return;
+ let scrollPos=window.scrollY+window.innerHeight;
+ document.querySelectorAll('.counter').forEach(c=>{
+   let target=+c.dataset.target;
+   let step=target/140;
+   let interval=setInterval(()=>{
+     let cur=+c.innerText;
+     if(cur<target) c.innerText=Math.ceil(cur+step);
+     else clearInterval(interval);
+   },16);
+ });
+ counted=true;
+}
+window.addEventListener('scroll',startCount);
+
+// Progress Bars
+function fillBars(){
+ document.querySelectorAll('.progress-fill').forEach(bar=>{
+   bar.style.width=bar.dataset.width+"%";
+ });
+}
+window.addEventListener('scroll',fillBars);
+
+</script>
+
+</body>
+</html>
